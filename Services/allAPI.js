@@ -5,7 +5,7 @@ import {serverURL} from './serverURL';
 export const registerAPI = async details => {
   return await commonAPI(
     'POST',
-    `${serverURL}/api/1.0/auth/signup`,
+    `${serverURL}/api/auth/signup`,
     details,
     '',
   );
@@ -15,8 +15,10 @@ export const registerAPI = async details => {
 export const loginAPI = async details => {
   return await commonAPI(
     'POST',
-    `${serverURL}/api/1.0/auth/login`,
+    `${serverURL}/api/Auth/login`,
     details,
     '',
   );
 };
+// getParkingLots
+!

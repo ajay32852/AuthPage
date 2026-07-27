@@ -69,7 +69,7 @@ export default Products = () => {
                     <View style={styles.top}>
                         <View style={styles.location}>
                             <View style={{ width: '80%', paddingTop: 5 }} >
-                                <Text style={{ color: 'grey' }} >Location</Text>
+                                <Text style={{ color: 'grey' }} >Owner</Text>
                                 <Text style={{ fontFamily: 'Sora-Medium', color: 'lightgrey' }}>Bilzen, Tanjungbalai</Text>
                             </View>
                             <Image src={'https://cdn.pixabay.com/photo/2016/08/08/09/17/avatar-1577909_1280.png'} style={{ width: '15%', borderRadius: 15 }} />

@@ -5,28 +5,33 @@ import Input from '../Components/Input';
 import Btn from '../Components/Btn';
 import { loginAPI } from '../Services/allAPI';
 import { FormProvider, useForm } from 'react-hook-form'
+import AsyncStorage from '@react-native-async-storage/async-storage'; // Import AsyncStorage
 
 const Login = ({ navigation }) => {
 
     const windowHeight = Dimensions.get('window').height;
-
     const formMethods = useForm()
+     const handleLogin = async (data) => {
+        const loginData = {
+            userName: data.email,
+            password: data.password,
+        };
+        const response = await loginAPI(loginData)
+        if (response.code === 200 && response.status === true) 
+        { 
+            const userData = response.data;
+            await AsyncStorage.setItem('token', userData.secretKey);
+            await AsyncStorage.setItem('userData', JSON.stringify(userData));
+            Alert.alert('LoggedIn successfully')
+            navigation.navigate('Homescreen')
+        } else {
+            Alert.error("UserName and password incorrect");
+        }
+     }
 
-    // const handleLogin = async (data) => {
-
-    //     const response = await loginAPI(data)
-    //     // console.log(response.data);
-    //     if (response.status === 200) {
-    //         Alert.alert('LoggedIn successfully')
-    //         navigation.navigate('Homescreen')
-    //     } else {
-    //         Alert.alert('Something went wrong!')
-    //     }
-    // }
-
-    const handleLogin = (data) => {
+  /*  const handleLogin = (data) => {
         navigation.navigate('Homescreen')
-    }
+    }*/
 
     return (
         <ScrollView contentContainerStyle={{ height: windowHeight }} showsVerticalScrollIndicator={false}>
